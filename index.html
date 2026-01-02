@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kado Ulang Tahun 💖</title>
+  <style>
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top,#1a1a40,#000);
+      color:white;
+      overflow:hidden;
+    }
+    .center{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      text-align:center;
+    }
+    input,button{
+      padding:10px 14px;
+      border:none;
+      border-radius:8px;
+      margin:6px;
+      font-size:16px;
+    }
+    button{cursor:pointer;background:#ff5fa2;color:white;}
+    #scene{display:none;}
+
+    /* buku */
+    .book{
+      width:300px;height:200px;
+      perspective:1200px;
+      margin:auto;
+    }
+    .page{
+      width:100%;height:100%;
+      position:absolute;
+      background:#fff;
+      color:#000;
+      transform-origin:left;
+      transition:transform 1s;
+      border-radius:6px;
+      box-shadow:0 10px 30px rgba(0,0,0,.4);
+      overflow:hidden;
+    }
+    .page img,.page video{width:100%;height:100%;object-fit:cover;}
+    .page.flipped{transform:rotateY(-180deg);}
+  </style>
+</head>
+<body>
+
+<div id="form" class="center">
+  <h1>🎂 Kado Spesial 🎂</h1>
+  <input id="name" placeholder="Nama kamu" /><br>
+  <input type="date" id="birth" /><br>
+  <button onclick="start()">Lihat Ucapanku 💌</button>
+</div>
+
+<div id="scene" class="center">
+  <h2 id="greet"></h2>
+  <div class="book" id="book"></div>
+  <p>👉 Klik halaman bukunya</p>
+</div>
+
+<script>
+const media = [
+  'assets/images/1.jpg','assets/images/2.jpg','assets/images/3.jpg',
+  'assets/images/4.jpg','assets/images/5.jpg','assets/images/6.jpg','assets/images/7.jpg',
+  'assets/videos/1.mp4','assets/videos/2.mp4'
+];
+
+function start(){
+  const name = document.getElementById('name').value || 'Sayang';
+  document.getElementById('form').style.display='none';
+  document.getElementById('scene').style.display='block';
+  document.getElementById('greet').innerText = `Selamat ulang tahun ${name} 💖`;
+  loadBook();
+}
+
+function loadBook(){
+  const book = document.getElementById('book');
+  media.forEach((src,i)=>{
+    const page = document.createElement('div');
+    page.className='page';
+    page.style.zIndex = media.length - i;
+    if(src.endsWith('.mp4')){
+      page.innerHTML = `<video src="${src}" controls></video>`;
+    }else{
+      page.innerHTML = `<img src="${src}" />`;
+    }
+    page.onclick = ()=>page.classList.toggle('flipped');
+    book.appendChild(page);
+  });
+}
+</script>
+
+</body>
+</html>
